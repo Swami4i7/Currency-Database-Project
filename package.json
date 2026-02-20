@@ -1,0 +1,46 @@
+{
+  "name": "dmcc",
+  "version": "1.0.0",
+  "description": "Web Scraping",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env --clear-screen=false ./src/index.ts",
+    "build": "npm-run-all clean tsc",
+    "clean": "rimraf dist",
+    "tsc": "tsc",
+    "start": "node -r dotenv/config dist/index",
+    "watch": "nodemon -e ts -w ./src -x npm run watch:serve",
+    "watch:serve": "ts-node src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Aravind",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.5.0",
+    "cheerio": "^1.0.0-rc.12",
+    "cron": "^4.4.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-basic-auth": "^1.2.1",
+    "fs": "^0.0.1-security",
+    "moment": "^2.29.4",
+    "node-cron": "^4.2.1",
+    "node-schedule": "^2.1.1",
+    "npm-run-all": "^4.1.5",
+    "oracledb": "^6.10.0",
+    "rimraf": "^6.1.2",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/cron": "^2.0.1",
+    "@types/express": "^4.17.17",
+    "@types/node": "^20.6.0",
+    "@types/node-schedule": "^2.1.8",
+    "@types/oracledb": "^6.10.1",
+    "concurrently": "^8.2.1",
+    "nodemon": "^3.0.1",
+    "typescript": "^5.2.2"
+  }
+}
